@@ -5,6 +5,7 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from player import Player
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
+from shot import Shot
 
 def main():
     print("Starting Asteroids with pygame version: %s" %  pygame.version.ver)
@@ -15,10 +16,12 @@ def main():
     updatable = pygame.sprite.Group() # Hold (game) objects that can be updated
     drawable = pygame.sprite.Group() # Hold (game) objects that can be drawn
     asteroids = pygame.sprite.Group() # Hold asteroid (game) objects that can be drawn
+    shots = pygame.sprite.Group() # Hold (player) shot (game) objects that can be drawn
 
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable) # Add asteroid sprite (game) object to asteroids, updatable, & drawable group
     AsteroidField.containers = (updatable,) # Add asteroidfield sprite spawner (game) object to updatable group only
+    Shot.containers = (shots, updatable, drawable) # Add Shot class to shots group for spawing shots to destroy asteroids
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
